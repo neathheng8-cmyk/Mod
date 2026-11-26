@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MineHub — Minecraft Bedrock & Java Mods Platform</title>
+  <style>
+    :root {
+      --bg-base: #0d0f12;
+      --bg-surface: #15191f;
+      --bg-elevated: #1d232b;
+      --bg-hover: #252c37;
+      --border: #2c3542;
+      --text-primary: #f3f6fa;
+      --text-secondary: #a1adbd;
+      --text-muted: #6e7a8a;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+      --accent-green: #22c55e;
+      --accent-green-hover: #16a34a;
+      --accent-blue: #38bdf8;
+      --danger: #ef4444;
+      --warning: #eab308;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 15, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-green));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #090b0d;
+      font-size: 1rem;
+    }
+
+    .brand span.green {
+      color: var(--accent-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.12s, background 0.15s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #fff;
+    }
+
+    .btn-orange:hover {
+      background: var(--accent-orange-hover);
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      color: #08120b;
+    }
+
+    .btn-green:hover {
+      background: var(--accent-green-hover);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+    }
+
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.22), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(34, 197, 94, 0.18), transparent 45%),
+        linear-gradient(145deg, #141920 0%, #0e1116 100%);
+      padding: 2.75rem 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent-orange);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 660px;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.6rem;
+      max-width: 780px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      padding: 0.4rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title .dot-orange {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--accent-orange);
+    }
+
+    .section-title .dot-green {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--accent-green);
+    }
+
+    .link-subtle {
+      font-size: 0.9rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    .link-subtle:hover {
+      text-decoration: underline;
+    }
+
+    .edition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .edition-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .edition-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-orange);
+    }
+
+    .edition-card.java:hover {
+      border-color: var(--accent-green);
+    }
+
+    .edition-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .category-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .category-chip:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-orange);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #3d495b;
+      box-shadow: var(--shadow);
+    }
+
+    .project-top {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .project-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .project-author {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .badge-bedrock {
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    .badge-java {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .badge-pending {
+      border-color: rgba(234, 179, 8, 0.5);
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.14);
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .browse-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .browse-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .filter-group {
+      margin-bottom: 1rem;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--accent-orange);
+      border-bottom-color: var(--accent-orange);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-field {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-green);
+      color: var(--text-primary);
+      padding: 0.8rem 1.1rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      max-width: 360px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" onclick="navigate('home'); return false;">
+        <div class="brand-badge">MH</div>
+        <span>Mine<span class="green">Hub</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-route="home" onclick="navigate('home')">Home</button>
+        <button class="nav-btn" data-route="browse" onclick="navigate('browse')">Browse</button>
+        <button class="nav-btn" data-route="bedrock" onclick="navigate('bedrock')">Minecraft Bedrock</button>
+        <button class="nav-btn" data-route="java" onclick="navigate('java')">Minecraft Java</button>
+        <button class="nav-btn" data-route="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-route="admin" onclick="navigate('admin')">Admin Queue</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-orange" onclick="navigate('upload')">+ Upload Project</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <footer>
+    MineHub — Community platform for Minecraft Bedrock (.mcaddon, .mcpack, .mcworld, .mcstructure, .zip) &amp; Java (.jar, .zip) mods and addons.
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'mods', name: 'Mods', edition: 'java' },
+      { id: 'addons', name: 'Addons', edition: 'bedrock' },
+      { id: 'behavior-packs', name: 'Behavior Packs', edition: 'bedrock' },
+      { id: 'resource-packs', name: 'Resource Packs', edition: 'both' },
+      { id: 'texture-packs', name: 'Texture Packs', edition: 'both' },
+      { id: 'shaders', name: 'Shaders', edition: 'both' },
+      { id: 'maps', name: 'Maps', edition: 'both' },
+      { id: 'skins', name: 'Skins', edition: 'bedrock' },
+      { id: 'modpacks', name: 'Modpacks', edition: 'java' },
+      { id: 'scripts', name: 'Scripts', edition: 'bedrock' },
+      { id: 'data-packs', name: 'Data Packs', edition: 'java' }
+    ];
+
+    const state = {
+      route: 'home',
+      selectedProjectId: null,
+      activeTab: 'overview',
+      search: '',
+      edition: 'all',
+      category: 'all',
+      loader: 'all',
+      sort: 'popular',
+      currentUser: 'AlexMiner',
+      projects: [
+        {
+          id: 'p1',
+          name: 'Better Caverns & Biomes',
+          slug: 'better-caverns-biomes',
+          author: 'AlexMiner',
+          edition: 'java',
+          category: 'mods',
+          mcVersion: '1.21.4',
+          loader: 'fabric',
+          tags: ['worldgen', 'caves', 'exploration'],
+          summary: 'Expands underground biomes with glowing crystal depths, stalactite vaults, and custom ore veins.',
+          description: 'Better Caverns & Biomes overhauls subterranean world generation across Java Edition. Includes 14 new underground sub-biomes, custom ambient soundscapes, and balanced loot tables.',
+          installGuide: '1. Install Fabric Loader for Minecraft 1.21.4.\n2. Place the .jar file into your .minecraft/mods folder.\n3. Launch the game and generate a new world.',
+          changelog: 'v2.4.0 — Added Basalt Chasms biome and fixed server chunk lighting seam.',
+          fileName: 'better-caverns-2.4.0-fabric.jar',
+          fileSize: '8.4 MB',
+          updatedAt: '2026-11-20',
+          downloads: 184200,
+          featured: true,
+          status: 'APPROVED',
+          rejectionReason: '',
+          icon: '⛏️',
+          reviews: [
+            { user: 'CraftyDev', rating: 5, comment: 'Runs smoothly on our Fabric server and makes mining exciting again.' }
+          ]
+        },
+        {
+          id: 'p2',
+          name: 'Skyward Dragons Addon',
+          slug: 'skyward-dragons-addon',
+          author: 'NovaBuilds',
+          edition: 'bedrock',
+          category: 'addons',
+          mcVersion: '1.21.40',
+          loader: 'none',
+          tags: ['dragons', 'bosses', 'behavior'],
+          summary: 'Adds rideable sky dragons, dragon nests, and elemental scales for Bedrock worlds.',
+          description: 'Skyward Dragons Addon bundles both Behavior and Resource packs in a single .mcaddon package. Tame hatchlings, craft dragonscale armor, and soar across floating islands.',
+          installGuide: '1. Download the .mcaddon file.\n2. Open it with Minecraft Bedrock Edition to auto-import Behavior & Resource packs.\n3. Enable both packs in your world settings.',
+          changelog: 'v1.8.2 — Added Frost Dragon variant and improved flight turning physics.',
+          fileName: 'skyward-dragons-1.8.2.mcaddon',
+          fileSize: '14.2 MB',
+          updatedAt: '2026-11-24',
+          downloads: 241900,
+          featured: true,
+          status: 'APPROVED',
+          rejectionReason: '',
+          icon: '🐉',
+          reviews: [
+            { user: 'PixelQuest', rating: 5, comment: 'Zero lag on mobile and console realms!' }
+          ]
+        },
+        {
+          id: 'p3',
+          name: 'Elysium Shader Suite',
+          slug: 'elysium-shader-suite',
+          author: 'LumenCraft',
+          edition: 'java',
+          category: 'shaders',
+          mcVersion: '1.21.4',
+          loader: 'neoforge',
+          tags: ['lighting', 'water', 'shadows'],
+          summary: 'Warm atmospheric lighting, volumetric fog, and crisp water reflections.',
+          description: 'Designed for balanced performance and rich contrast, Elysium Shader Suite brings soft contact shadows, golden hour godrays, and subtle lantern glow.',
+          installGuide: '1. Install NeoForge and a shader-compatible rendering mod.\n2. Drop the .zip archive into shaderpacks/.\n3. Select Elysium in Video Settings -> Shaders.',
+          changelog: 'v3.1.0 — Tuned underwater caustics and reduced night noise.',
+          fileName: 'elysium-shaders-3.1.0.zip',
+          fileSize: '3.7 MB',
+          updatedAt: '2026-11-25',
+          downloads: 96300,
+          featured: true,
+          status: 'APPROVED',
+          rejectionReason: '',
+          icon: '🌅',
+          reviews: []
+        },
+        {
+          id: 'p4',
+          name: 'Redstone Circuit Lab',
+          slug: 'redstone-circuit-lab',
+          author: 'LogicBlock',
+          edition: 'bedrock',
+          category: 'maps',
+          mcVersion: '1.21.30',
+          loader: 'none',
+          tags: ['redstone', 'logic', 'map'],
+          summary: 'Interactive testing world with logic gates, clock dividers, and piston displays.',
+          description: 'Practice Bedrock redstone mechanics in a clean, organized testing arena complete with signal strength readouts and modular contraption bays.',
+          installGuide: '1. Download the .mcworld file.\n2. Double-click to import directly into Minecraft Bedrock.',
+          changelog: 'v1.2.0 — Added 4-bit ALU showcase bay.',
+          fileName: 'redstone-circuit-lab.mcworld',
+          fileSize: '19.8 MB',
+          updatedAt: '2026-11-15',
+          downloads: 54100,
+          featured: false,
+          status: 'APPROVED',
+          rejectionReason: '',
+          icon: '🔴',
+          reviews: []
+        }
+      ]
+    };
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function navigate(route, opts = {}) {
+      state.route = route;
+      if (opts.edition) state.edition = opts.edition;
+      if (opts.category) state.category = opts.category;
+      if (opts.projectId) {
+        state.selectedProjectId = opts.projectId;
+        state.activeTab = 'overview';
+      }
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.route === route);
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function avgRating(project) {
+      if (!project.reviews.length) return 'No ratings';
+      const sum = project.reviews.reduce((acc, r) => acc + r.rating, 0);
+      return `${(sum / project.reviews.length).toFixed(1)} ★ (${project.reviews.length})`;
+    }
+
+    function renderProjectCard(p) {
+      const editionBadge = p.edition === 'bedrock'
+        ? `<span class="badge badge-bedrock">Bedrock ${p.mcVersion}</span>`
+        : `<span class="badge badge-java">Java ${p.mcVersion} · ${p.loader.toUpperCase()}</span>`;
+
+      const statusBadge = p.status !== 'APPROVED'
+        ? `<span class="badge badge-pending">${p.status}</span>`
+        : '';
+
+      return `
+        <article class="project-card" onclick="navigate('project', { projectId: '${p.id}' })">
+          <div class="project-top">
+            <div class="project-icon">${p.icon || '📦'}</div>
+            <div>
+              <h3 class="project-title">${escapeHtml(p.name)}</h3>
+              <div class="project-author">by <strong>${escapeHtml(p.author)}</strong> · ${p.fileSize}</div>
+            </div>
+          </div>
+          <p class="project-summary">${escapeHtml(p.summary)}</p>
+          <div class="badges">
+            ${editionBadge}
+            <span class="badge">${escapeHtml(p.category)}</span>
+            ${statusBadge}
+          </div>
+          <div class="project-footer">
+            <span>⬇ ${p.downloads.toLocaleString()}</span>
+            <span>${avgRating(p)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const approved = state.projects.filter(p => p.status === 'APPROVED');
+      const featured = approved.filter(p => p.featured);
+      const popular = [...approved].sort((a, b) => b.downloads - a.downloads).slice(0, 3);
+      const recent = [...approved].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 3);
+
+      return `
+        <section class="hero">
+          <h1>Discover &amp; Share <em>Minecraft</em> Mods, Addons &amp; Worlds</h1>
+          <p>
+            Built for both Minecraft Bedrock Edition (.mcaddon, .mcpack, .mcworld, .mcstructure, .zip)
+            and Minecraft Java Edition (.jar, .zip). Every upload goes through moderation before going public.
+          </p>
+          <form class="search-bar" onsubmit="handleHeroSearch(event)">
+            <input
+              type="search"
+              id="heroSearchInput"
+              value="${escapeHtml(state.search)}"
+              placeholder="Search by mod name, creator, category, Minecraft version, or tag..."
+            />
+            <button type="submit" class="btn btn-orange">Search</button>
+          </form>
+          <div class="hero-cta">
+            <button class="btn btn-green" onclick="navigate('browse', { edition: 'all', category: 'all' })">Browse All Projects</button>
+            <button class="btn btn-ghost" onclick="navigate('upload')">Upload a Project</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title"><span class="dot-orange"></span> Minecraft Edition Portals</h2>
+          </div>
+          <div class="edition-grid">
+            <div class="edition-card">
+              <div>
+                <h3>Minecraft Bedrock Edition</h3>
+                <p class="project-summary" style="margin-top:0.35rem;">
+                  Addons, Behavior Packs, Resource Packs, Texture Packs, Shaders, Maps, Skins, and Scripts.
+                </p>
+                <div class="edition-meta">Formats: .mcaddon · .mcpack · .mcworld · .mcstructure · .zip</div>
+              </div>
+              <div>
+                <button class="btn btn-orange" onclick="navigate('bedrock')">Explore Bedrock</button>
+              </div>
+            </div>
+
+            <div class="edition-card java">
+              <div>
+                <h3>Minecraft Java Edition</h3>
+                <p class="project-summary" style="margin-top:0.35rem;">
+                  Mods, Modpacks, Resource Packs, Shaders, Maps, and Data Packs for Forge, Fabric, NeoForge &amp; Quilt.
+                </p>
+                <div class="edition-meta">Formats: .jar · .zip</div>
+              </div>
+              <div>
+                <button class="btn btn-green" onclick="navigate('java')">Explore Java</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title"><span class="dot-orange"></span> Featured Projects</h2>
+            <a href="#browse" class="link-subtle" onclick="navigate('browse'); return false;">View all →</a>
+          </div>
+          <div class="projects-grid">
+            ${featured.map(renderProjectCard).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title"><span class="dot-green"></span> Popular Downloads</h2>
+          </div>
+          <div class="projects-grid">
+            ${popular.map(renderProjectCard).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title"><span class="dot-orange"></span> Recently Updated</h2>
+          </div>
+          <div class="projects-grid">
+            ${recent.map(renderProjectCard).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title"><span class="dot-green"></span> Categories</h2>
+          </div>
+          <div class="category-grid">
+            ${CATEGORIES.map(c => `
+              <button class="category-chip" onclick="navigate('browse', { category: '${c.id}' })">
+                ${escapeHtml(c.name)}
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBrowse(forcedEdition = null) {
+      const effectiveEdition = forcedEdition || state.edition;
+      const q = state.search.trim().toLowerCase();
+
+      let filtered = state.projects.filter(p => {
+        if (p.status !== 'APPROVED') return false;
+        if (effectiveEdition !== 'all' && p.edition !== effectiveEdition) return false;
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.loader !== 'all' && p.loader !== state.loader) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.author.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.mcVersion.toLowerCase().includes(q) ||
+          p.tags.some(t => t.toLowerCase().includes(q))
+        );
+      });
+
+      if (state.sort === 'popular') filtered.sort((a, b) => b.downloads - a.downloads);
+      if (state.sort === 'recent') filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      if (state.sort === 'alpha') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      const heading = forcedEdition === 'bedrock'
+        ? 'Minecraft Bedrock Mods & Addons'
+        : forcedEdition === 'java'
+          ? 'Minecraft Java Mods & Packs'
+          : 'Browse Projects';
+
+      return `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" style="font-size:1.6rem;">${heading}</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              ${forcedEdition === 'bedrock'
+                ? 'Supported files: .mcaddon, .mcpack, .mcworld, .mcstructure, .zip'
+                : forcedEdition === 'java'
+                  ? 'Supported files: .jar, .zip · Loaders: Forge, Fabric, NeoForge, Quilt'
+                  : 'Filter across Bedrock & Java editions, categories, mod loaders, and sort order.'}
+            </p>
+          </div>
+        </div>
+
+        <div class="browse-layout">
+          <aside class="panel">
+            <div class="filter-group">
+              <label for="filterSearch">Search</label>
+              <input id="filterSearch" class="input" value="${escapeHtml(state.search)}" oninput="state.search = this.value; render();" placeholder="Name, creator, tag, version..." />
+            </div>
+
+            ${!forcedEdition ? `
+              <div class="filter-group">
+                <label for="filterEdition">Edition</label>
+                <select id="filterEdition" onchange="state.edition = this.value; render();">
+                  <option value="all" ${state.edition === 'all' ? 'selected' : ''}>All Editions</option>
+                  <option value="bedrock" ${state.edition === 'bedrock' ? 'selected' : ''}>Minecraft Bedrock</option>
+                  <option value="java" ${state.edition === 'java' ? 'selected' : ''}>Minecraft Java</option>
+                </select>
+              </div>
+            ` : ''}
+
+            <div class="filter-group">
+              <label for="filterCategory">Category</label>
+              <select id="filterCategory" onchange="state.category = this.value; render();">
+                <option value="all" ${state.category === 'all' ? 'selected' : ''}>All Categories</option>
+                ${CATEGORIES.map(c => `<option value="${c.id}" ${state.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterLoader">Mod Loader (Java)</label>
+              <select id="filterLoader" onchange="state.loader = this.value; render();">
+                <option value="all" ${state.loader === 'all' ? 'selected' : ''}>All Loaders</option>
+                <option value="fabric" ${state.loader === 'fabric' ? 'selected' : ''}>Fabric</option>
+                <option value="forge" ${state.loader === 'forge' ? 'selected' : ''}>Forge</option>
+                <option value="neoforge" ${state.loader === 'neoforge' ? 'selected' : ''}>NeoForge</option>
+                <option value="quilt" ${state.loader === 'quilt' ? 'selected' : ''}>Quilt</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSort">Sort By</label>
+              <select id="filterSort" onchange="state.sort = this.value; render();">
+                <option value="popular" ${state.sort === 'popular' ? 'selected' : ''}>Most Downloads</option>
+                <option value="recent" ${state.sort === 'recent' ? 'selected' : ''}>Latest Updates</option>
+                <option value="alpha" ${state.sort === 'alpha' ? 'selected' : ''}>Alphabetical (A–Z)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-ghost" style="width:100%;" onclick="resetFilters()">Reset Filters</button>
+          </aside>
+
+          <div>
+            ${filtered.length
+              ? `<div class="projects-grid">${filtered.map(renderProjectCard).join('')}</div>`
+              : `<div class="panel"><h3>No matching projects found</h3><p style="color:var(--text-secondary);margin-top:0.35rem;">Try clearing your search query or adjusting filters.</p></div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProjectDetail() {
+      const p = state.projects.find(item => item.id === state.selectedProjectId) || state.projects[0];
+      const canDownload = p.status === 'APPROVED';
+
+      let tabContent = '';
+      if (state.activeTab === 'overview') {
+        tabContent = `
+          <p style="margin-bottom:1rem;">${escapeHtml(p.description)}</p>
+          <h4 style="margin-bottom:0.4rem;color:var(--accent-green);">Installation Instructions</h4>
+          <pre style="background:var(--bg-base);padding:0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border);white-space:pre-wrap;font-size:0.88rem;">${escapeHtml(p.installGuide)}</pre>
+        `;
+      } else if (state.activeTab === 'files') {
+        tabContent = `
+          <p style="color:var(--text-secondary);margin-bottom:0.75rem;">
+            File: <strong>${escapeHtml(p.fileName)}</strong> · Size: <strong>${escapeHtml(p.fileSize)}</strong> · Version: <strong>${escapeHtml(p.mcVersion)}</strong>
+          </p>
+          ${canDownload
+            ? `<button class="btn btn-green" onclick="downloadProject('${p.id}')">Download ${escapeHtml(p.fileName)}</button>`
+            : `<span class="badge badge-pending">Downloads disabled while status is ${p.status}</span>`
+          }
+        `;
+      } else if (state.activeTab === 'gallery') {
+        tabContent = `<p style="color:var(--text-secondary);">Showcase screenshots for <strong>${escapeHtml(p.name)}</strong> (${p.edition.toUpperCase()} ${p.mcVersion}).</p>`;
+      } else if (state.activeTab === 'changelog') {
+        tabContent = `<p>${escapeHtml(p.changelog)}</p>`;
+      } else {
+        const related = state.projects.filter(x => x.id !== p.id && x.edition === p.edition && x.status === 'APPROVED');
+        tabContent = related.length
+          ? `<div class="projects-grid">${related.map(renderProjectCard).join('')}</div>`
+          : `<p style="color:var(--text-secondary);">No related projects yet.</p>`;
+      }
+
+      return `
+        <div class="panel" style="margin-bottom:1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+            <div class="project-top">
+              <div class="project-icon" style="width:68px;height:68px;font-size:2rem;">${p.icon || '📦'}</div>
+              <div>
+                <h1 style="font-size:1.65rem;">${escapeHtml(p.name)}</h1>
+                <div class="project-author">by <strong>${escapeHtml(p.author)}</strong> · Updated ${p.updatedAt} · ${p.downloads.toLocaleString()} downloads</div>
+                <div class="badges" style="margin-top:0.5rem;">
+                  <span class="badge ${p.edition === 'bedrock' ? 'badge-bedrock' : 'badge-java'}">${p.edition.toUpperCase()} ${p.mcVersion}</span>
+                  <span class="badge">${escapeHtml(p.category)}</span>
+                  ${p.loader !== 'none' ? `<span class="badge">Loader: ${p.loader.toUpperCase()}</span>` : ''}
+                  ${p.status !== 'APPROVED' ? `<span class="badge badge-pending">Status: ${p.status}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div>
+              ${canDownload
+                ? `<button class="btn btn-green" onclick="downloadProject('${p.id}')">⬇ Download (${p.fileSize})</button>`
+                : `<button class="btn btn-ghost" disabled title="Requires admin approval">Pending Approval</button>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:1.5rem;">
+          <div class="tabs">
+            ${['overview', 'files', 'gallery', 'changelog', 'relations'].map(t => `
+              <button class="tab-btn ${state.activeTab === t ? 'active' : ''}" onclick="state.activeTab = '${t}'; render();">
+                ${t.charAt(0).toUpperCase() + t.slice(1)}
+              </button>
+            `).join('')}
+          </div>
+          ${tabContent}
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:0.75rem;">Ratings &amp; Reviews (${p.reviews.length})</h3>
+          ${p.reviews.map(r => `
+            <div style="padding:0.65rem 0;border-bottom:1px solid var(--border);">
+              <strong>${escapeHtml(r.user)}</strong> · <span style="color:var(--accent-orange);">${'★'.repeat(r.rating)}</span>
+              <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:0.2rem;">${escapeHtml(r.comment)}</p>
+            </div>
+          `).join('')}
+          <form onsubmit="submitReview(event, '${p.id}')" style="margin-top:1rem;">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="revRating">Rating</label>
+                <select id="revRating">
+                  <option value="5">5 Stars — Excellent</option>
+                  <option value="4">4 Stars — Great</option>
+                  <option value="3">3 Stars — Good</option>
+                  <option value="2">2 Stars — Fair</option>
+                  <option value="1">1 Star — Poor</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="revComment">Review Comment</label>
+                <input id="revComment" class="input" required minlength="4" placeholder="Share your experience with this project..." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-orange">Post Review</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderUpload() {
+      return `
+        <div class="panel" style="max-width:780px;">
+          <h1 style="font-size:1.5rem;margin-bottom:0.35rem;">Upload a Project</h1>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.25rem;">
+            All uploads start as <strong>PENDING</strong> and remain hidden from public listings and downloads until an administrator approves them.
+          </p>
+
+          <form onsubmit="handleUploadSubmit(event)">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="upName">Project Name *</label>
+                <input id="upName" class="input" required minlength="3" placeholder="e.g., Iron Golem Expanded" />
+              </div>
+              <div class="form-field">
+                <label for="upEdition">Minecraft Edition *</label>
+                <select id="upEdition" onchange="toggleLoaderField()">
+                  <option value="java">Minecraft Java Edition (.jar, .zip)</option>
+                  <option value="bedrock">Minecraft Bedrock Edition (.mcaddon, .mcpack, .mcworld, .mcstructure, .zip)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="upCategory">Category *</label>
+                <select id="upCategory">
+                  ${CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="upVersion">Minecraft Version *</label>
+                <input id="upVersion" class="input" required value="1.21.4" />
+              </div>
+              <div class="form-field" id="loaderFieldWrap">
+                <label for="upLoader">Mod Loader (Java)</label>
+                <select id="upLoader">
+                  <option value="fabric">Fabric</option>
+                  <option value="forge">Forge</option>
+                  <option value="neoforge">NeoForge</option>
+                  <option value="quilt">Quilt</option>
+                  <option value="none">None / Datapack / Shader</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="upSummary">Short Summary *</label>
+              <input id="upSummary" class="input" required minlength="10" placeholder="One-line summary shown on project cards" />
+            </div>
+
+            <div class="form-field">
+              <label for="upDesc">Full Description *</label>
+              <textarea id="upDesc" rows="4" required placeholder="Describe features, compatibility, and mechanics..."></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="upFile">Project File *</label>
+                <input id="upFile" type="file" class="input" required />
+              </div>
+              <div class="form-field">
+                <label for="upTags">Tags (comma separated)</label>
+                <input id="upTags" class="input" placeholder="tech, automation, survival" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="upInstall">Installation Instructions</label>
+              <textarea id="upInstall" rows="2" placeholder="Step-by-step installation guide..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-orange">Submit for Admin Approval (PENDING)</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      const mine = state.projects.filter(p => p.author === state.currentUser);
+      const totalDownloads = mine.reduce((acc, p) => acc + p.downloads, 0);
+
+      return `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" style="font-size:1.55rem;">Creator Dashboard — ${escapeHtml(state.currentUser)}</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              Total Downloads: <strong>${totalDownloads.toLocaleString()}</strong> · Projects: <strong>${mine.length}</strong>
+            </p>
+          </div>
+          <button class="btn btn-orange" onclick="navigate('upload')">+ New Project</button>
+        </div>
+
+        <div class="projects-grid">
+          ${mine.map(p => `
+            <div class="panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+                <strong>${escapeHtml(p.name)}</strong>
+                <span class="badge ${p.status === 'APPROVED' ? 'badge-java' : 'badge-pending'}">${p.status}</span>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+                File: ${escapeHtml(p.fileName)} · Downloads: ${p.downloads.toLocaleString()}
+              </p>
+              ${p.rejectionReason ? `<p style="color:var(--danger);font-size:0.82rem;margin-bottom:0.75rem;">Rejection reason: ${escapeHtml(p.rejectionReason)}</p>` : ''}
+              <div style="display:flex;gap:0.5rem;">
+                <button class="btn btn-ghost" onclick="navigate('project', { projectId: '${p.id}' })">View</button>
+                <button class="btn btn-ghost" style="border-color:var(--danger);color:#fca5a5;" onclick="deleteProject('${p.id}')">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAdmin() {
+      const counts = {
+        total: state.projects.length,
+        pending: state.projects.filter(p => p.status === 'PENDING').length,
+        approved: state.projects.filter(p => p.status === 'APPROVED').length,
+        rejected: state.projects.filter(p => p.status === 'REJECTED').length
+      };
+
+      return `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" style="font-size:1.55rem;">Admin Moderation Queue</h1>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              Total: ${counts.total} · <span style="color:var(--warning);">Pending: ${counts.pending}</span> · <span style="color:var(--accent-green);">Approved: ${counts.approved}</span> · <span style="color:var(--danger);">Rejected: ${counts.rejected}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          ${state.projects.map(p => `
+            <div class="panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                <strong>${escapeHtml(p.name)}</strong>
+                <span class="badge ${p.status === 'APPROVED' ? 'badge-java' : p.status === 'PENDING' ? 'badge-pending' : ''}">${p.status}</span>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+                Creator: ${escapeHtml(p.author)} · Edition: ${p.edition.toUpperCase()} · File: ${escapeHtml(p.fileName)}
+              </p>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button class="btn btn-green" onclick="moderateProject('${p.id}', 'APPROVED')">Approve</button>
+                <button class="btn btn-ghost" style="border-color:var(--danger);color:#fca5a5;" onclick="moderateProject('${p.id}', 'REJECTED')">Reject</button>
+                <button class="btn btn-ghost" onclick="toggleFeatured('${p.id}')">${p.featured ? 'Unfeature' : 'Feature'}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      state.search = document.getElementById('heroSearchInput').value;
+      navigate('browse');
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.edition = 'all';
+      state.category = 'all';
+      state.loader = 'all';
+      state.sort = 'popular';
+      render();
+    }
+
+    function toggleLoaderField() {
+      const edition = document.getElementById('upEdition').value;
+      const wrap = document.getElementById('loaderFieldWrap');
+      wrap.style.display = edition === 'java' ? 'block' : 'none';
+    }
+
+    function handleUploadSubmit(e) {
+      e.preventDefault();
+      const edition = document.getElementById('upEdition').value;
+      const fileInput = document.getElementById('upFile');
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const fileName = file.name.toLowerCase();
+      const validBedrock = ['.mcaddon', '.mcpack', '.mcworld', '.mcstructure', '.zip'];
+      const validJava = ['.jar', '.zip'];
+      const allowed = edition === 'bedrock' ? validBedrock : validJava;
+      const isValidExt = allowed.some(ext => fileName.endsWith(ext));
+
+      if (!isValidExt) {
+        showToast(`Invalid file extension for ${edition.toUpperCase()}. Allowed: ${allowed.join(', ')}`);
+        return;
+      }
+
+      const newProj = {
+        id: 'p_' + Date.now(),
+        name: document.getElementById('upName').value.trim(),
+        slug: document.getElementById('upName').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        author: state.currentUser,
+        edition,
+        category: document.getElementById('upCategory').value,
+        mcVersion: document.getElementById('upVersion').value.trim(),
+        loader: edition === 'java' ? document.getElementById('upLoader').value : 'none',
+        tags: document.getElementById('upTags').value.split(',').map(s => s.trim()).filter(Boolean),
+        summary: document.getElementById('upSummary').value.trim(),
+        description: document.getElementById('upDesc').value.trim(),
+        installGuide: document.getElementById('upInstall').value.trim() || 'Extract or place into your game folder.',
+        changelog: 'v1.0.0 — Initial upload.',
+        fileName: file.name,
+        fileSize: `${Math.max(0.1, (file.size / (1024 * 1024))).toFixed(1)} MB`,
+        updatedAt: new Date().toISOString().slice(0, 10),
+        downloads: 0,
+        featured: false,
+        status: 'PENDING',
+        rejectionReason: '',
+        icon: edition === 'bedrock' ? '🧱' : '⚙️',
+        reviews: []
+      };
+
+      state.projects.unshift(newProj);
+      showToast('Project uploaded with status PENDING. Awaiting admin approval.');
+      navigate('dashboard');
+    }
+
+    function moderateProject(id, status) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      p.status = status;
+      p.rejectionReason = status === 'REJECTED' ? 'Please verify file packaging and metadata guidelines.' : '';
+      showToast(`${p.name} marked as ${status}.`);
+      render();
+    }
+
+    function toggleFeatured(id) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      p.featured = !p.featured;
+      showToast(`${p.name} ${p.featured ? 'featured' : 'unfeatured'}.`);
+      render();
+    }
+
+    function deleteProject(id) {
+      state.projects = state.projects.filter(item => item.id !== id);
+      showToast('Project deleted.');
+      render();
+    }
+
+    function downloadProject(id) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p || p.status !== 'APPROVED') {
+        showToast('Only approved projects can be downloaded.');
+        return;
+      }
+      p.downloads += 1;
+      const blob = new Blob([`MineHub Package: ${p.name} (${p.fileName})\nMinecraft Version: ${p.mcVersion}`], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = p.fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Downloading ${p.fileName}...`);
+      render();
+    }
+
+    function submitReview(e, projectId) {
+      e.preventDefault();
+      const p = state.projects.find(item => item.id === projectId);
+      if (!p) return;
+      const rating = Number(document.getElementById('revRating').value);
+      const comment = document.getElementById('revComment').value.trim();
+      p.reviews.push({ user: state.currentUser, rating, comment });
+      showToast('Review posted.');
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.route === 'home') app.innerHTML = renderHome();
+      else if (state.route === 'browse') app.innerHTML = renderBrowse(null);
+      else if (state.route === 'bedrock') app.innerHTML = renderBrowse('bedrock');
+      else if (state.route === 'java') app.innerHTML = renderBrowse('java');
+      else if (state.route === 'project') app.innerHTML = renderProjectDetail();
+      else if (state.route === 'upload') app.innerHTML = renderUpload();
+      else if (state.route === 'dashboard') app.innerHTML = renderDashboard();
+      else if (state.route === 'admin') app.innerHTML = renderAdmin();
+    }
+
+    render();
+  </script>
+</body>
+</html>
